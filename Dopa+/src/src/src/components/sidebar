@@ -1,0 +1,56 @@
+import React from "react";
+import clsx from "clsx";
+
+/**
+ * Sidebar with accessible tab buttons.
+ * - current: active tab key
+ * - onChange: function to call with new tab key
+ *
+ * This component ensures keyboard and ARIA support.
+ */
+
+const items = [
+  { key: "home", label: "Ana Sayfa", icon: "fa-layer-group" },
+  { key: "nutrition", label: "Beslenme", icon: "fa-utensils" },
+  { key: "routine", label: "Günlük Rutin", icon: "fa-list-check" },
+  { key: "workout", label: "Antrenman", icon: "fa-dumbbell" },
+  { key: "activity", label: "Aktivite", icon: "fa-chart-pie" },
+  { key: "calendar", label: "Takvim", icon: "fa-calendar-days" },
+  { key: "coin", label: "Dopa+Cüzdan", icon: "fa-wallet" },
+  { key: "squad", label: "Dopa+Squad", icon: "fa-users" },
+  { key: "ai", label: "AI Asistan", icon: "fa-robot" },
+  { key: "settings", label: "Ayarlar", icon: "fa-gear" }
+];
+
+export default function Sidebar({ current, onChange }) {
+  return (
+    <>
+      {items.map((it) => {
+        const selected = it.key === current;
+        return (
+          <button
+            key={it.key}
+            role="tab"
+            aria-selected={selected}
+            tabIndex={0}
+            onClick={() => onChange(it.key)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onChange(it.key);
+              }
+            }}
+            className={clsx({ "": true })}
+            title={it.label}
+          >
+            <i className={`fa-solid ${it.icon}`} style={{ width: 18, textAlign: "center" }}></i>
+            <span style={{ fontSize: 14 }}>{it.label}</span>
+          </button>
+        );
+      })}
+      <div style={{ marginTop: "auto", fontSize: 13, color: "var(--muted)" }}>
+        🔥 <strong style={{ color: "var(--accent)" }}>0</strong> Gün Seri
+      </div>
+    </>
+  );
+}
